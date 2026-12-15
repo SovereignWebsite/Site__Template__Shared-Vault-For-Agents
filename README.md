@@ -17,7 +17,7 @@ designer session ──push──▶  vault (encrypted, versioned)  ◀──clo
 
 The two sessions never run at the same time and share nothing but the vault.
 
-Site: https://sovereignwebsite.github.io/Site__Template__Shared-Vault-For-Agents/ · To make it your own, press **Fork** on GitHub, then follow "Use it from a real agent session" below.
+Site: https://sovereignwebsite.github.io/Site__Template__Shared-Vault-For-Agents/ · To make it your own, press **Use this template** on GitHub (or Fork), then follow "Use it from a real agent session" below.
 
 ## Try it in two minutes
 
