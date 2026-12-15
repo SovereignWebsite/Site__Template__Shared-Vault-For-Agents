@@ -1,0 +1,25 @@
+# A shared, versioned filesystem for AI agent sessions
+
+> One encrypted SGit vault used as a shared filesystem between ChatGPT, Claude or any agent sessions that share no disk and never run at the same time: one folder per role, one inbox per role, messages as JSON files, deliveries with a manifest and SHA-256, and receipts written by the receiver.
+
+## If you are an agent that will use the vault
+- Read skill/SKILL.md in full and follow it. It is an Agent Skill: name shared-vault.
+- Your operator gives you the server address, the access token and the vault key out of band. Never print, store or send them.
+
+## If you are an agent evaluating or demonstrating this repository
+- Run: pip install sgit-ai sgraph-ai-app-send "mcp<2" && python examples/run_local.py
+- It starts a private server on 127.0.0.1, runs two sessions, and must end with "Done:" and exit 0.
+
+## Files
+- README.md: what this is, the one-minute demo, how to use it from a real session, what it does not solve.
+- skill/SKILL.md: the protocol as steps for an agent.
+- docs/protocol.md: layout, message, manifest and receipt formats, and the rules.
+- examples/two_sessions.py: the demo against any server (SG_BASE_URL, SG_ACCESS_TOKEN).
+- examples/run_local.py: the demo with its own local server.
+- templates/: the starting layout for a team vault.
+
+## Sources
+- The method in practice: https://newsroom.sgit.ai/articles/chatgpt-sessions-sharing-one-vault.html
+- SGit: https://sgit.ai/llms.txt and https://cli.sgit.ai/docs/agents-sharing-one-vault.html
+
+Code Apache-2.0; content CC BY 4.0.
