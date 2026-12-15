@@ -93,7 +93,25 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 <div class="mark">sovereignwebsite.github.io/Site__Template__Shared-Vault-For-Agents</div>
 <h1>Shared vault for agents (template)</h1>
 <p>A template for using an sgit vault as a shared file system and memory between AI agent sessions (ChatGPT, Claude): a two-session demo that runs in about 10 seconds. Copy it to start your own.</p>
-<p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
+<h2 id="why">The problem</h2>
+<p>ChatGPT and Claude chats do not share a disk. A file made in one chat lives only in that chat: come back later and the link has expired; open a new session and it cannot see the old one's files.</p>
+<h2 id="how">The fix, in one small example</h2>
+<p>One encrypted, versioned <a href="https://sgit.ai/">SGit</a> vault as the shared filesystem: one folder per role, one inbox per role, a message as one JSON file, a delivered file with its size and SHA-256, and a receipt written by the receiver after checking it. The sessions never run at the same time and share nothing but the vault.</p>
+<h2 id="try">Try it in two minutes</h2>
+<p>Python 3.9 or newer; nothing to sign up for. The demo starts a private vault server on your own machine (127.0.0.1 only) and stops it at the end.</p>
+<pre><code>git clone https://github.com/SovereignWebsite/Site__Template__Shared-Vault-For-Agents.git
+cd Site__Template__Shared-Vault-For-Agents
+pip install sgit-ai sgraph-ai-app-send "mcp&lt;2"
+python examples/run_local.py</code></pre>
+<p>It ends with <code>Done: two sessions, no shared disk, never running together, one vault, one verified receipt.</code></p>
+<h2 id="files">What is in the repository</h2>
+<ul>
+<li><a href="https://github.com/SovereignWebsite/Site__Template__Shared-Vault-For-Agents/blob/dev/README.md">README</a>: the demo, how to use it from a real agent session, and what it does not solve yet.</li>
+<li><a href="https://github.com/SovereignWebsite/Site__Template__Shared-Vault-For-Agents/blob/dev/skill/SKILL.md">skill/SKILL.md</a>: the method as an Agent Skill a ChatGPT or Claude session can load.</li>
+<li><a href="https://github.com/SovereignWebsite/Site__Template__Shared-Vault-For-Agents/blob/dev/docs/protocol.md">docs/protocol.md</a>: the layout, message, manifest and receipt formats, and the rules.</li>
+<li><a href="https://github.com/SovereignWebsite/Site__Template__Shared-Vault-For-Agents/blob/dev/examples/two_sessions.py">examples/two_sessions.py</a>: the demo, one file, standard library only.</li>
+</ul>
+<p>Where it comes from: <a href="https://newsroom.sgit.ai/articles/chatgpt-sessions-sharing-one-vault.html">ChatGPT sessions sharing one vault</a> (SGit Newsroom, 15 December 2026). Code Apache-2.0; content CC BY 4.0.</p>
 <footer>
 <nav class="site-links" aria-label="About this site">
   <a href="/start/">Start here</a>
